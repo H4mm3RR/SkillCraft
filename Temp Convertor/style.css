@@ -1,0 +1,86 @@
+/* Add Ferro Rosso font via @font-face (make sure ferro-rosso.woff2, ferro-rosso.woff, and ferro-rosso.ttf are in your project folder) */
+@font-face {
+    font-family: 'Ferro Rosso';
+    src: url('ferro-rosso.woff2') format('woff2'),
+         url('ferro-rosso.woff') format('woff'),
+         url('ferro-rosso.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+}
+
+body {
+    font-family: 'Ferro Rosso', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+    background-color: #AA0022; /* Rosso Mugello */
+    color: #fff;
+}
+
+.converter-container {
+    background-color: #AA0022; /* Rosso Mugello */
+    padding: 40px;
+    border-radius: 15px;
+    box-shadow: 0 10px 20px rgba(255, 206, 0, 0.15); /* Modena Yellow shadow */
+    text-align: center;
+    width: 350px;
+    border: 2px solid #FFCE00; /* Modena Yellow border */
+}
+
+h1 {
+    color: #fff;
+    margin-bottom: 30px;
+}
+
+.input-group {
+    margin-bottom: 20px;
+    text-align: left;
+}
+
+.input-group label {
+    color: #fff;
+    font-weight: bold;
+}
+
+.input-group input, 
+.input-group select {
+    border: 1px solid #FFCE00; /* Modena Yellow */
+    border-radius: 8px;
+    padding: 12px;
+    font-size: 16px;
+    box-sizing: border-box;
+    width: 100%;
+    background-color: #AA0022; /* Rosso Mugello */
+    color: #fff;
+    font-family: 'Ferro Rosso', sans-serif;
+}
+
+#convertBtn {
+    width: 100%;
+    padding: 12px;
+    background-color: #AA0022; /* Rosso Mugello */
+    color: #fff;
+    border: 2px solid #FFCE00; /* Modena Yellow */
+    border-radius: 8px;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s ease, color 0.3s ease;
+    font-family: 'Ferro Rosso', sans-serif;
+}
+
+#convertBtn:hover {
+    background-color: #FFCE00; /* Modena Yellow */
+    color: #AA0022; /* Rosso Mugello */
+    border: 2px solid #FFCE00;
+}
+
+#result {
+    margin-top: 30px;
+    font-size: 20px;
+    font-weight: bold;
+    color: #fff;
+    font-family: 'Ferro Rosso', sans-serif;
+}

@@ -1,0 +1,187 @@
+/* Import Google Fonts for a modern, bold look if Ferro Rosso isn't available */
+@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@400;700&display=swap');
+
+:root {
+    /* Define Ferrari-inspired colors */
+    --color-white: #FFFFFF;
+    --color-modena-yellow: #FEDE00; /* A bright, energetic yellow */
+    --color-rosso-mugello: #82000A; /* A deep, rich, slightly darker red than typical Ferrari red */
+    --color-dark-gray: #333333;
+    --color-light-gray: #f0f4f8;
+}
+
+body {
+    font-family: 'Ferro Rosso', 'Oswald', Impact, sans-serif; /* Attempt Ferro Rosso, then Oswald, then Impact/sans-serif */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+    background-color: var(--color-light-gray);
+    color: var(--color-dark-gray);
+    background-image: url('https://source.unsplash.com/random/1920x1080/?racing,track'); /* Optional: dynamic racing background */
+    background-size: cover;
+    background-position: center;
+}
+
+.game-container {
+    background-color: rgba(255, 255, 255, 0.95); /* Semi-transparent white background */
+    padding: 40px;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    text-align: center;
+    width: 380px; /* Slightly wider for better balance */
+    border: 3px solid var(--color-modena-yellow); /* Yellow border */
+    position: relative; /* For potential future enhancements */
+    overflow: hidden; /* To keep inner elements within bounds */
+}
+
+.game-container::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 10px; /* Thin red stripe at the top */
+    background-color: var(--color-rosso-mugello);
+}
+.game-container::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 10px; /* Thin red stripe at the bottom */
+    background-color: var(--color-rosso-mugello);
+}
+
+
+h1 {
+    color: var(--color-rosso-mugello); /* Red title */
+    margin-bottom: 20px;
+    font-size: 2.5em; /* Larger title */
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+}
+
+.instructions {
+    font-size: 1.1em;
+    margin-bottom: 25px;
+    color: var(--color-dark-gray);
+}
+
+.input-area {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px; /* Increased gap */
+    margin-bottom: 20px; /* Add margin below input area */
+}
+
+#guessInput {
+    padding: 15px; /* Larger padding */
+    width: 140px; /* Slightly wider input */
+    border: 2px solid var(--color-modena-yellow); /* Yellow border */
+    border-radius: 10px; /* More rounded corners */
+    text-align: center;
+    font-size: 1.2em;
+    background-color: var(--color-white);
+    color: var(--color-dark-gray);
+    box-shadow: inset 0 1px 3px rgba(0,0,0,0.1);
+}
+
+#guessInput:focus {
+    outline: none;
+    border-color: var(--color-rosso-mugello); /* Red border on focus */
+    box-shadow: 0 0 0 3px rgba(130, 0, 10, 0.3); /* Red glow on focus */
+}
+
+#submitGuess, #newGameBtn {
+    padding: 15px 25px; /* Larger padding for buttons */
+    border: none;
+    border-radius: 10px; /* More rounded corners */
+    background-color: var(--color-rosso-mugello); /* Red button */
+    color: var(--color-white);
+    font-size: 1.1em;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+#submitGuess:hover, #newGameBtn:hover {
+    background-color: #A00010; /* Slightly darker red on hover */
+    transform: translateY(-2px); /* Slight lift effect */
+}
+
+#submitGuess:active, #newGameBtn:active {
+    transform: translateY(0);
+    box-shadow: inset 0 1px 3px rgba(0,0,0,0.2);
+}
+
+#message {
+    margin-top: 25px;
+    font-size: 1.3em; /* Larger message font */
+    min-height: 2em;
+    font-weight: bold;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+}
+
+#message[style*="color: rgb(40, 167, 69)"] { /* Specific style for success message */
+    color: var(--color-modena-yellow) !important; /* Yellow for success */
+}
+
+#message[style*="color: rgb(220, 53, 69)"] { /* Specific style for error/hint message */
+    color: var(--color-rosso-mugello) !important; /* Red for too high/low */
+}
+
+#newGameBtn.hidden {
+    display: none;
+}
+/* style.css (add these styles to the bottom) */
+
+#tries-container {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 25px;
+}
+
+.try-indicator {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background-color: #e0e0e0;
+    border: 2px solid #ccc;
+    transition: background-color 0.3s ease;
+}
+
+.try-indicator.active {
+    background-color: var(--color-rosso-mugello); /* Red for an active try */
+    border-color: var(--color-rosso-mugello);
+}
+
+/* Update the color for the success message to match the Ferrari theme */
+#message[style*="color: rgb(254, 220, 0)"] { /* Specific style for success message */
+    color: var(--color-modena-yellow) !important; /* Modena Yellow for success */
+}
+
+/* Optional: Add a subtle background image to the body */
+/* You might want to remove this or replace it with your own image */
+/* For a Ferrari theme, an abstract racing track or carbon fiber texture could work */
+/*
+body::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url('https://www.example.com/your-racing-texture.jpg');
+    background-size: cover;
+    opacity: 0.1;
+    z-index: -1;
+}
+*/
